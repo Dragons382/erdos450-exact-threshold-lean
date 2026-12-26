@@ -1,0 +1,96 @@
+version: "v0.4"
+
+project:
+  name: "Erdos Problem 450: Exact Integer-Window Threshold"
+  description: >-
+    A Lean formalization of an explicit finite periodic formula
+    for the exact uniform sparsity threshold in the current
+    Google DeepMind Formal Conjectures statement of Erdos
+    Problem 450. The result includes the infinite-threshold
+    case and integer open-window endpoint corrections.
+  authors:
+    - "Humza Anwar"
+  responsible_maintainers:
+    - "Humza Anwar"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.NT"]
+  msc2020: ["11N25", "11N37"]
+
+sources:
+  - title: "Old and new problems and results in combinatorial number theory"
+    authors: ["Paul Erdos", "Ronald Graham"]
+    type: book
+    relationship: background
+    location: "1980, page 89"
+  - title: "Google DeepMind Formal Conjectures: Erdos Problem 450"
+    type: other
+    relationship: formalizes
+    location: "https://github.com/google-deepmind/formal-conjectures/blob/573f52e92af7af89f2d5edb40592f00a0f971517/FormalConjectures/ErdosProblems/450.lean"
+  - title: "Periodic thresholds for divisor windows"
+    type: web discussion
+    relationship: adapts
+    location: "https://erdosproblems.ai/wiki/research/divisor_interval_window_thresholds"
+    note: "Related prior periodic reduction; this submission treats integer open windows."
+  - title: "The distribution of integers with a divisor in a given interval"
+    authors: ["Kevin Ford"]
+    type: paper
+    relationship: background
+    location: "https://annals.math.princeton.edu/2008/168-2/p01"
+  - title: "Snyder's linear order for the window length"
+    authors: ["Colin Snyder"]
+    type: web discussion
+    relationship: background
+    location: "https://erdosproblems.ai/wiki/problems/divisors/E0450/claims/2026_07_15_snyder"
+
+related_formalizations:
+  - id: "https://github.com/williamjblair/lean-proofs/blob/4f915a323443bfb1709a6805a013812016dca88a/starfleet/erdos-450/Research/TuranAnswer.lean"
+    relationship: other
+    note: "Related linear-scale upper bound, not the exact threshold formula."
+
+status:
+  scope: >-
+    Exact threshold under the integer-endpoint uniform
+    formulation in Formal Conjectures. No claim of sharp
+    asymptotic dependence or established research novelty.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI ChatGPT"]
+      framework: "ChatGPT and local Lean verification"
+      tool_setup: "AI-assisted mathematical construction and Lean proof development, directed and tested by Humza Anwar."
+  spend_usd: "Not separately tracked"
+  notes: "Human-directed AI-assisted research. Local Lean kernel audits performed before submission."
+
+fidelity:
+  divergences: >-
+    The exact current Formal Conjectures integer-window
+    theorem is targeted. The historical question has
+    ambiguity about its quantifiers and endpoint conventions.
+
+review:
+  status: self-assessed
+  reviewers:
+    - "Humza Anwar"
+  notes: >-
+    Original and standalone local audits passed 7/7.
+    The upstream compatibility audit passed 8/8.
+    Independent registry verification and novelty assessment
+    remain pending.
+
+alignment:
+  namespace: "Erdos450"
+  statements:
+    - source: "Formal Conjectures, Erdos Problem 450"
+      lean: "Erdos450.erdos_450"
+      module: "Solution"
+      status: proved
+
+acknowledgements: >-
+  Mathlib contributors, Google DeepMind Formal Conjectures,
+  prior mathematical researchers and AI-assisted development.
